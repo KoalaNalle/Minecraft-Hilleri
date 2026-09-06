@@ -49,6 +49,7 @@ import org.jspecify.annotations.Nullable;
 public final class Hilleri extends TamableAnimal {
     public static final int DIGESTION_TICKS = 120;
     public static final int HUNGER_TICKS = 6000;
+    public static final double BASE_MOVEMENT_SPEED = 0.46;
     private static final int MAX_MEALS = 32;
     public static final TagKey<Biome> SPAWN_BIOMES = TagKey.create(Registries.BIOME, HilleriMod.id("spawns_hilleri"));
     private static final EntityDataAccessor<Integer> EATING = SynchedEntityData.defineId(Hilleri.class, EntityDataSerializers.INT);
@@ -70,7 +71,7 @@ public final class Hilleri extends TamableAnimal {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 12.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.23).add(Attributes.FOLLOW_RANGE, 24.0)
+                .add(Attributes.MOVEMENT_SPEED, BASE_MOVEMENT_SPEED).add(Attributes.FOLLOW_RANGE, 24.0)
                 .add(Attributes.STEP_HEIGHT, 1.0);
     }
 
@@ -227,6 +228,7 @@ public final class Hilleri extends TamableAnimal {
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putInt("HungerTicks", hungerTicks);
+        output.putInt("MovementVersion", 2);
         ValueOutput.ValueOutputList saved = output.childrenList("FlowerMeals");
         for (Meal meal : meals) {
             ValueOutput child = saved.addChild();
@@ -238,6 +240,11 @@ public final class Hilleri extends TamableAnimal {
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
+        // Upgrade already-saved Hilleris using the former default, preserving custom speeds.
+        if (input.getIntOr("MovementVersion", 1) < 2
+                && Math.abs(getAttributeBaseValue(Attributes.MOVEMENT_SPEED) - 0.23) < 0.000001) {
+            getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(BASE_MOVEMENT_SPEED);
+        }
         hungerTicks = Math.clamp(input.getIntOr("HungerTicks", 1200), 0, HUNGER_TICKS + 1200);
         meals.clear();
         for (ValueInput child : input.childrenListOrEmpty("FlowerMeals")) {

@@ -4,7 +4,13 @@ A Minecraft **26.2** mod for **NeoForge 26.2.0.79**, using KoalaNalle's supplied
 
 ## Build and run
 
-Java **25** is required by Minecraft. The Gradle wrapper and Java toolchain resolver are included. On Windows, the helper finds an installed JDK and avoids an older Java selected on PATH:
+Java **25** is required by Minecraft. The Gradle wrapper and Java toolchain resolver are included. The Windows wrapper automatically finds an installed JDK, including Gradle-managed Java 25, and avoids an older Java selected on PATH. From this repository's folder in PowerShell, launch with:
+
+```powershell
+.\gradlew.bat runClient
+```
+
+The filename is `gradlew.bat` with no backslash between `gradlew` and `.bat`. `runclient` also resolves to `runClient`. Additional build commands:
 
 ```powershell
 .\build.ps1 build                 # Compile, check resources, run dedicated-server integration tests, package
@@ -13,7 +19,7 @@ Java **25** is required by Minecraft. The Gradle wrapper and Java toolchain reso
 .\build.ps1 runClient -PclientSmokeTest  # Render six states, save a screenshot, and exit
 ```
 
-With JAVA_HOME already set to JDK 25, use `gradlew.bat` directly (or `./gradlew` on Linux/macOS). The first run downloads Gradle, Minecraft, NeoForge, and the Java toolchain if needed. The mod is built as `build/libs/hilleri-1.0.0.jar`; the `-sources.jar` is for developers.
+The PowerShell helper delegates to the same wrapper. On Linux/macOS, set JAVA_HOME to JDK 25 and use `./gradlew`. The first run downloads Gradle, Minecraft, NeoForge, and the Java toolchain if needed. The mod is built as `build/libs/hilleri-1.0.0.jar`; the `-sources.jar` is for developers.
 
 Summon with `/summon hilleri:hilleri`, or find **Hilleri Spawn Egg** in the Spawn Eggs creative tab. A `runServer` configuration is also provided for manual dedicated-server playtesting; normal Minecraft server setup applies.
 
@@ -29,7 +35,7 @@ Taiga is included because it was explicitly requested in the final requirement. 
 
 ## Feeding and behavior
 
-- **12 health points** (6 hearts), gentle wandering, pauses, ear tracking, swimming, damage panic, and ground navigation that avoids fire, lava, powder snow, and damaging blocks.
+- **12 health points** (6 hearts), wandering, pauses, ear tracking, swimming, damage panic, and ground navigation that avoids fire, lava, powder snow, and damaging blocks. Base movement speed is **0.46**, doubled from 0.23; the same doubling applies to wandering, following, and fleeing through their existing speed multipliers. Previously saved Hilleris with the old default speed upgrade when loaded; custom saved speeds are preserved.
 - Wild animals avoid nearby standing players without flowers, wolves, foxes, and hostile mobs. Crouch or offer a flower to approach. They coexist with other passive animals.
 - **One flower tames** a wild Hilleri. Later flowers heal 2 health points and put eligible tamed adults into love mode. Feed two nearby tamed adults to breed; babies inherit one parent's owner. Vanilla growth and five-minute breeding cooldowns apply.
 - Tamed Hilleris follow their owner. Interact with an empty hand to toggle waiting/following. Monsters take priority over waiting: the animal tries to put its owner between itself and the threat, using a safe reachable position, or flees if cover is unavailable. It never attacks.
@@ -52,7 +58,7 @@ See [verification notes](docs/verification.md) and the [Minecraft render preview
 
 ## Main files
 
-- `build.gradle`, `gradle.properties`, wrapper files, `build.ps1`: pinned build, launch, and testing setup.
+- `build.gradle`, `gradle.properties`, wrapper files, `gradle/find-java.ps1`, `build.ps1`: pinned build, automatic Windows JDK selection, launch, and testing setup.
 - `HilleriMod.java`: entity, spawn egg, sounds, attributes, spawn placement, and creative registration.
 - `entity/Hilleri.java`, `FlowerDiet.java`, `entity/goal/`: persistent behavior, feeding, dye selection, foraging, and sheltering.
 - `client/`: supplied model integration, procedural animation, and renderer.

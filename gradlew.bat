@@ -39,6 +39,9 @@ for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
 set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m"
 
 @rem Find java.exe
+@rem Prefer an installed Minecraft-compatible JDK over Windows' legacy Java 8 shim.
+@rem This only changes JAVA_HOME inside this launcher's local environment.
+for /f "usebackq delims=" %%J in (`powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%APP_HOME%\gradle\find-java.ps1"`) do set "JAVA_HOME=%%J"
 if defined JAVA_HOME goto findJavaFromJavaHome
 
 set JAVA_EXE=java.exe

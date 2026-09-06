@@ -4,7 +4,7 @@ Verified locally on Windows on 2026-09-06 with Minecraft 26.2, NeoForge 26.2.0.7
 
 ## Build and dedicated server
 
-`build.ps1 build --console=plain` compiles the mod, packages the JAR, checks the resource JSON and preserved texture, and launches NeoForge's dedicated GameTest server. All **nine Hilleri tests**, plus Minecraft's built-in test, passed:
+`gradlew.bat build --console=plain` compiles the mod, packages the JAR, checks the resource JSON and preserved texture, and launches NeoForge's dedicated GameTest server. All **ten Hilleri tests**, plus Minecraft's built-in test, passed after doubling movement speed:
 
 | Test | Behavior verified |
 | --- | --- |
@@ -17,8 +17,11 @@ Verified locally on Windows on 2026-09-06 with Minecraft 26.2, NeoForge 26.2.0.7
 | flower_colors | All vanilla-tagged flowers are edible and resolve to valid dyes; representative black/cyan/light-blue mappings and nonflower rejection are checked. |
 | shelter | A tamed Hilleri detects a zombie and navigates behind its owner, away from the monster, without acquiring an attack target. |
 | swimming | A submerged Hilleri surfaces or leaves the pool, retains full health, and rejects fire/lava path types. |
+| movement_speed | New Hilleris have base speed 0.46, saved animals with the former 0.23 default upgrade, and customized saved speeds remain unchanged. |
 
 The test server loads common code without client rendering classes. Test code and its development-only mod metadata are excluded from the distributable JAR.
+
+The Windows wrapper was also tested with JAVA_HOME deliberately pointing at the installed Java 8 runtime. It successfully selected an installed Java 25 JDK and completed the build and all 11 tests. The normal `.\gradlew.bat runclient --console=plain` command was then launched successfully: Minecraft loaded the mod resources and opened a responding `Minecraft NeoForge* 26.2` window. The correct PowerShell filename is `.\gradlew.bat`, without a slash before `.bat`.
 
 ## Client
 
@@ -33,7 +36,7 @@ This is a client render test, not a survival or multiplayer play session. The pr
 - Every resource JSON and `pack.mcmeta` parses successfully.
 - The original texture, archived copy, and integrated resource have matching SHA-256 hashes.
 - Client and server successfully load entity, attributes, biome modifiers, tags, sounds, translations, loot table, and spawn egg resources.
-- No Hilleri loading or rendering errors remain. The development client logs some upstream command-ambiguity, shader-sampler, and deprecated vanilla translation warnings; those do not refer to Hilleri resources.
+- No Hilleri loading or rendering errors remain. The development client logs some upstream command-ambiguity, shader-sampler, and deprecated vanilla translation warnings. The normal launch also reported an OSHI/Windows Perflib system-information error but continued to a working Minecraft window; none of these messages refer to Hilleri resources.
 - The final JAR is checked to include the model texture and mod metadata and to exclude test classes/metadata and original development assets.
 
 ## Remaining manual checks

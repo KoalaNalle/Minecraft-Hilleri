@@ -55,6 +55,7 @@ public final class HilleriGameTests {
         FUNCTIONS.register("flower_colors", () -> HilleriGameTests::flowerColors);
         FUNCTIONS.register("shelter", () -> HilleriGameTests::shelter);
         FUNCTIONS.register("swimming", () -> HilleriGameTests::swimming);
+        FUNCTIONS.register("movement_speed", () -> HilleriGameTests::movementSpeed);
         FUNCTIONS.register(bus);
         bus.addListener(HilleriGameTests::registerTests);
     }
@@ -70,7 +71,7 @@ public final class HilleriGameTests {
         Holder<TestEnvironmentDefinition<?>> protectedWorld = event.registerEnvironment(HilleriMod.id("no_grief"),
                 new TestEnvironmentDefinition.SetGameRules(noGrief));
         for (String name : new String[]{"feeding", "saved_digestion", "breeding", "foraging", "griefing_disabled",
-                "biomes_and_registration", "flower_colors", "shelter", "swimming"}) {
+                "biomes_and_registration", "flower_colors", "shelter", "swimming", "movement_speed"}) {
             var environment = name.equals("griefing_disabled") ? protectedWorld : normal;
             var data = new TestData<>(environment, HilleriMod.id("test_pen"), 500, 0, true,
                     Rotation.NONE, false, 1, 1, true, 16);
@@ -261,6 +262,23 @@ public final class HilleriGameTests {
                     "Navigation must reject lava and fire");
             helper.succeed();
         });
+    }
+
+    private static void movementSpeed(GameTestHelper helper) {
+        Hilleri hilleri = animal(helper, true);
+        var speed = net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED;
+        helper.assertTrue(hilleri.getAttributeBaseValue(speed) == 0.46, "New Hilleris must have doubled base speed");
+        hilleri.getAttribute(speed).setBaseValue(0.23);
+        CompoundTag legacy = save(hilleri);
+        legacy.remove("MovementVersion");
+        hilleri.load(TagValueInput.create(ProblemReporter.DISCARDING, hilleri.registryAccess(), legacy));
+        helper.assertTrue(hilleri.getAttributeBaseValue(speed) == 0.46, "Existing default-speed Hilleris must upgrade");
+        hilleri.getAttribute(speed).setBaseValue(0.3);
+        CompoundTag custom = save(hilleri);
+        custom.remove("MovementVersion");
+        hilleri.load(TagValueInput.create(ProblemReporter.DISCARDING, hilleri.registryAccess(), custom));
+        helper.assertTrue(hilleri.getAttributeBaseValue(speed) == 0.3, "Custom saved speeds must be preserved");
+        helper.succeed();
     }
 }
 
