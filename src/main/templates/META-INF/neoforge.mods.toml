@@ -1,0 +1,21 @@
+license="${mod_license}"
+issueTrackerURL="https://github.com/KoalaNalle/Minecraft-Hilleri/issues"
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="KoalaNalle"
+displayURL="https://github.com/KoalaNalle/Minecraft-Hilleri"
+description='''A small, ten-legged flower-loving animal, using KoalaNalle's original Hilleri model.'''
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="[${neo_version},26.3)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"

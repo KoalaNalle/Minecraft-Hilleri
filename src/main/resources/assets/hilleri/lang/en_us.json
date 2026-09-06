@@ -1,0 +1,11 @@
+{
+  "entity.hilleri.hilleri": "Hilleri",
+  "item.hilleri.hilleri_spawn_egg": "Hilleri Spawn Egg",
+  "subtitles.hilleri.ambient": "Hilleri chirps",
+  "subtitles.hilleri.hurt": "Hilleri squeaks",
+  "subtitles.hilleri.death": "Hilleri dies",
+  "subtitles.hilleri.eat": "Hilleri munches",
+  "subtitles.hilleri.poop": "Hilleri poops",
+  "message.hilleri.waiting": "Hilleri will wait here",
+  "message.hilleri.following": "Hilleri will follow you"
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:dandelion",
+    "minecraft:golden_dandelion",
+    "minecraft:sunflower",
+    "minecraft:wildflowers"
+  ],
+  "replace": false
+}

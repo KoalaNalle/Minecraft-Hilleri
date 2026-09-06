@@ -1,0 +1,22 @@
+{
+  "entity.hilleri.ambient": {
+    "subtitle": "subtitles.hilleri.ambient",
+    "sounds": [{ "name": "minecraft:entity.fox.ambient", "type": "event", "pitch": 1.35, "volume": 0.65 }]
+  },
+  "entity.hilleri.hurt": {
+    "subtitle": "subtitles.hilleri.hurt",
+    "sounds": [{ "name": "minecraft:entity.fox.hurt", "type": "event", "pitch": 1.3 }]
+  },
+  "entity.hilleri.death": {
+    "subtitle": "subtitles.hilleri.death",
+    "sounds": [{ "name": "minecraft:entity.fox.death", "type": "event", "pitch": 1.3 }]
+  },
+  "entity.hilleri.eat": {
+    "subtitle": "subtitles.hilleri.eat",
+    "sounds": [{ "name": "minecraft:entity.fox.eat", "type": "event", "pitch": 1.2 }]
+  },
+  "entity.hilleri.poop": {
+    "subtitle": "subtitles.hilleri.poop",
+    "sounds": [{ "name": "minecraft:entity.chicken.egg", "type": "event", "pitch": 0.8, "volume": 0.5 }]
+  }
+}

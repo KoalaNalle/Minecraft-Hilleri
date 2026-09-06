@@ -1,0 +1,11 @@
+{
+  "entity.hilleri.hilleri": "Hilleri",
+  "item.hilleri.hilleri_spawn_egg": "Hillerin luomismuna",
+  "subtitles.hilleri.ambient": "Hilleri ääntelee",
+  "subtitles.hilleri.hurt": "Hilleri vinkaisee",
+  "subtitles.hilleri.death": "Hilleri kuolee",
+  "subtitles.hilleri.eat": "Hilleri mutustelee",
+  "subtitles.hilleri.poop": "Hilleri kakkaa",
+  "message.hilleri.waiting": "Hilleri odottaa tässä",
+  "message.hilleri.following": "Hilleri seuraa sinua"
+}

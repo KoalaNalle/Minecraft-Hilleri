@@ -1,0 +1,73 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.146'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.withSourcesJar()
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.runtimeClasspath
+
+neoForge {
+    version = neo_version
+    runs {
+        client {
+            client()
+            if (project.hasProperty('clientSmokeTest')) {
+                systemProperty 'hilleri.clientSmokeTest', 'true'
+                programArguments.addAll '--width', '1280', '--height', '800'
+            }
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'hilleri'
+        }
+        configureEach { logLevel = org.slf4j.event.Level.INFO }
+    }
+    mods {
+        hilleri { sourceSet sourceSets.main }
+        hilleri_tests { sourceSet sourceSets.test }
+    }
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var properties = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version,
+                      mod_license: mod_license, neo_version: neo_version,
+                      minecraft_version_range: minecraft_version_range]
+    inputs.properties properties
+    expand properties
+    from 'src/main/templates'
+    into layout.buildDirectory.dir('generated/modMetadata')
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+idea.module.downloadSources = true
+
+// These integration tests require a running Minecraft server, not a JUnit VM.
+tasks.named('test') { enabled = false }
+tasks.register('verifyResources') {
+    inputs.files(fileTree('src/main/resources'), file('assets-original/texture.png'))
+    doLast {
+        def json = new groovy.json.JsonSlurper()
+        fileTree('src/main/resources').matching { include '**/*.json', 'pack.mcmeta' }.each { json.parse(it) }
+        def original = file('assets-original/texture.png').toPath()
+        def texture = file('src/main/resources/assets/hilleri/textures/entity/hilleri.png').toPath()
+        if (java.nio.file.Files.mismatch(original, texture) != -1) {
+            throw new GradleException('The integrated texture differs from the supplied original.')
+        }
+        if (fileTree('src/main/java/fi/koalanalle/hilleri/entity').any { it.text.contains('net.minecraft.client') }) {
+            throw new GradleException('Common entity code must not import Minecraft client classes.')
+        }
+        logger.lifecycle('Hilleri resources: JSON valid, supplied texture preserved, common entity code has no client imports.')
+    }
+}
+tasks.named('check') { dependsOn 'verifyResources', 'runGameTestServer' }

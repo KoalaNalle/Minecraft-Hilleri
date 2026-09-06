@@ -1,0 +1,11 @@
+license="All Rights Reserved"
+[[mods]]
+modId="hilleri_tests"
+version="1.0.0"
+displayName="Hilleri Development Tests"
+[[dependencies.hilleri_tests]]
+modId="hilleri"
+type="required"
+versionRange="[1.0.0,)"
+ordering="AFTER"
+side="BOTH"
