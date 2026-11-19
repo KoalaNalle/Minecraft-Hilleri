@@ -4,9 +4,9 @@ Hilleri lisää Minecraftin Java-versioon pienen, kymmenjalkaisen eläimen. Mall
 
 ## Asennus ja käynnistys
 
-**Uusin julkaisu on Hilleri 1.1.0 Minecraft Java 26.3:lle.** Käytä Java 25:tä ja NeoForge-versiota 26.3.0.113 tai uudempaa 26.3-sarjan versiota. Lataa [Hilleri 1.1.0](https://github.com/KoalaNalle/Minecraft-Hilleri/releases/tag/v1.1.0) ja kopioi JAR Minecraft-asennuksesi `mods`-kansioon.
+**Tämä haara sisältää Hilleri 1.0.0:n Minecraft Java 26.2:lle.** Käytä NeoForge 26.2.0.79:ää ja Java 25:tä. Käännä modi alla olevalla `build`-komennolla ja kopioi `build/libs/hilleri-1.0.0.jar` Minecraft-asennuksesi `mods`-kansioon.
 
-Tämän `main`-haaran lähdekoodi on Minecraft 26.2:lle (NeoForge 26.2.0.79). Minecraft 26.3:n lähdekoodi on [26.3-haarassa](https://github.com/KoalaNalle/Minecraft-Hilleri/tree/codex/minecraft-26.3). Alla olevat komennot toimivat kummassakin haarassa.
+Minecraft 26.3:n lähdekoodi on [main-haarassa](https://github.com/KoalaNalle/Minecraft-Hilleri/tree/main) ja valmis JAR löytyy [Hilleri 1.1.0:n julkaisusta](https://github.com/KoalaNalle/Minecraft-Hilleri/releases/tag/v1.1.0).
 
 Jos kehität modia Windowsissa, aja komennot projektin kansiossa. Gradle etsii asennetun JDK:n automaattisesti. Linuxissa ja macOS:ssä käytä komentoa `./gradlew` ja aseta `JAVA_HOME` osoittamaan JDK 25:een.
 
