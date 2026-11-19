@@ -13,8 +13,10 @@ import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ProblemReporter;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
@@ -26,6 +28,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.gamerules.GameRuleMap;
@@ -73,7 +76,7 @@ public final class HilleriGameTests {
         for (String name : new String[]{"feeding", "saved_digestion", "breeding", "foraging", "griefing_disabled",
                 "biomes_and_registration", "flower_colors", "shelter", "swimming", "movement_speed"}) {
             var environment = name.equals("griefing_disabled") ? protectedWorld : normal;
-            var data = new TestData<>(environment, HilleriMod.id("test_pen"), 500, 0, true,
+            var data = new TestData<>(environment, Level.OVERWORLD, HilleriMod.id("test_pen"), 500, 0, true,
                     Rotation.NONE, false, 1, 1, true, 16);
             event.registerTest(HilleriMod.id(name), new FunctionGameTestInstance(
                     ResourceKey.create(Registries.TEST_FUNCTION, HilleriMod.id(name)), data));
@@ -201,13 +204,15 @@ public final class HilleriGameTests {
         var registry = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME);
         for (var biome : registry.listElements().toList()) {
             String path = biome.key().identifier().getPath();
-            var spawns = biome.value().getMobSettings().getMobs(MobCategory.CREATURE).unwrap().stream()
+            var settings = biome.value().getModifiedEnvironmentAttributes()
+                    .applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettings.EMPTY);
+            var spawns = settings.getMobsToSpawn(MobCategory.CREATURE).unwrap().stream()
                     .filter(entry -> entry.value().type() == HilleriMod.HILLERI.get()).toList();
             boolean expected = BIOMES.contains(path);
             helper.assertTrue(biome.is(Hilleri.SPAWN_BIOMES) == expected, "Biome tag mismatch: " + path);
             helper.assertTrue(spawns.size() == (expected ? 1 : 0), "Biome modifier mismatch: " + path);
-            if (expected) helper.assertTrue(spawns.getFirst().weight() == 6 && spawns.getFirst().value().minCount() == 1
-                    && spawns.getFirst().value().maxCount() == 2, "Wrong spawn weight or group size");
+            if (expected) helper.assertTrue(spawns.getFirst().weight() == 6
+                    && spawns.getFirst().value().count().equals(UniformInt.of(1, 2)), "Wrong spawn weight or group size");
         }
         helper.assertTrue(SpawnEggItem.getType(new ItemStack(HilleriMod.SPAWN_EGG.get())) == HilleriMod.HILLERI.get(), "Spawn egg must create Hilleri");
         var nether = helper.getLevel().getServer().getLevel(Level.NETHER);
@@ -236,7 +241,7 @@ public final class HilleriGameTests {
         hilleri.tame(owner);
         var zombie = helper.spawn(EntityTypes.ZOMBIE, 2.5F, 1, 7.5F);
         zombie.setNoAi(true);
-        zombie.setInvulnerable(true);
+        zombie.setPermanentlyInvulnerable(true);
         helper.succeedWhen(() -> {
             helper.assertTrue(hilleri.isScared(), "Nearby hostile must trigger fear");
             Vec3 away = owner.position().subtract(zombie.position()).multiply(1, 0, 1).normalize();

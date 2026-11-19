@@ -89,7 +89,7 @@ public final class HilleriClientSmokeTest {
         @Override
         public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
             graphics.fill(0, 0, width, height, 0xff17241c);
-            graphics.text(font, "HILLERI  /  Minecraft 26.2", 16, 12, 0xfff3ecd8);
+            graphics.text(font, "HILLERI  /  Minecraft 26.3", 16, 12, 0xfff3ecd8);
             String[] labels = {"Idle / ears tracking", "Ten-leg walking wave", "Eating", "Afraid", "Swimming", "Baby"};
             int cellWidth = (width - 32) / 3;
             int cellHeight = (height - 54) / 2;
