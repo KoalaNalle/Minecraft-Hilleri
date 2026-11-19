@@ -1,6 +1,6 @@
 # Hilleri
 
-Hilleri lisää Minecraftin Java-versioon pienen, kymmenjalkaisen eläimen. Malli ja alkuperäinen 32 × 32 -tekstuuri ovat KoalaNallen tekemiä. Asenna modi sekä peliohjelmaan että palvelimelle. Erillistä animaatiokirjastoa ei tarvita.
+Hilleri lisää Minecraftin Java-versioon pienen, kymmenjalkaisen eläimen. Malli ja alkuperäinen 32 × 32 -tekstuuri ovat Elmonaattorin tekemiä. Asenna modi sekä peliohjelmaan että palvelimelle. Erillistä animaatiokirjastoa ei tarvita.
 
 ## Asennus ja käynnistys
 
