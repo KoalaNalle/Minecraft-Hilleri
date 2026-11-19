@@ -6,7 +6,7 @@ Hilleri lisää Minecraftin Java-versioon pienen, kymmenjalkaisen eläimen. Mall
 
 **Uusin julkaisu on Hilleri 1.1.0 Minecraft Java 26.3:lle.** Käytä Java 25:tä ja NeoForge-versiota 26.3.0.113 tai uudempaa 26.3-sarjan versiota. Lataa [Hilleri 1.1.0](https://github.com/KoalaNalle/Minecraft-Hilleri/releases/tag/v1.1.0) ja kopioi JAR Minecraft-asennuksesi `mods`-kansioon.
 
-Tämä haara sisältää Minecraft 26.3:n lähdekoodin. Minecraft 26.2:n lähdekoodi on [main-haarassa](https://github.com/KoalaNalle/Minecraft-Hilleri/tree/main).
+Tämä haara sisältää Minecraft 26.3:n lähdekoodin. Minecraft 26.2:n lähdekoodi ja koontiohjeet ovat [26.2-haarassa](https://github.com/KoalaNalle/Minecraft-Hilleri/tree/codex/minecraft-26.2).
 
 Jos kehität modia Windowsissa, aja komennot projektin kansiossa. Gradle etsii asennetun JDK:n automaattisesti. Linuxissa ja macOS:ssä käytä komentoa `./gradlew` ja aseta `JAVA_HOME` osoittamaan JDK 25:een.
 
@@ -17,7 +17,7 @@ Jos kehität modia Windowsissa, aja komennot projektin kansiossa. Gradle etsii a
 .\gradlew.bat runClient -PclientSmokeTest
 ```
 
-`runClient` avaa kehitysversion, `build` kääntää ja testaa modin sekä luo tiedoston `build/libs/hilleri-1.0.0.jar`, ja `runGameTestServer` ajaa palvelintestit erikseen. Valinnainen `-PclientSmokeTest` piirtää kuusi animaatiotilaa ja tallentaa kuvakaappauksen kansioon `run/screenshots/`. Ensimmäinen ajo lataa tarvittavat riippuvuudet.
+`runClient` avaa kehitysversion, `build` kääntää ja testaa modin sekä luo tiedoston `build/libs/hilleri-1.1.0.jar`, ja `runGameTestServer` ajaa palvelintestit erikseen. Valinnainen `-PclientSmokeTest` piirtää kuusi animaatiotilaa ja tallentaa kuvakaappauksen kansioon `run/screenshots/`. Ensimmäinen ajo lataa tarvittavat riippuvuudet.
 
 Kutsumiseen voi käyttää komentoa `/summon hilleri:hilleri`. Luovassa tilassa **Hillerin luomismuna** löytyy luomismunien välilehdeltä.
 
